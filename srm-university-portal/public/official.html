@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Official dashboard for SRM University AP." /><title>Official dashboard | My SRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" /><link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="dashboard-page official-page">
+    <div class="dashboard-shell"><aside class="portal-sidebar official-sidebar"><a class="brand brand-light" href="index.html"><img src="assets/srm-ap-mark.svg" alt="" /><span><strong>SRM</strong><em>UNIVERSITY–AP</em></span></a><div class="portal-user"><div class="avatar official-avatar" id="official-initials">OA</div><div><strong id="official-name">Loading…</strong><span>University official</span></div></div><nav class="portal-nav"><a class="active" href="#overview" data-official-tab="overview"><span>⌂</span> Overview</a><a href="#publish" data-official-tab="publish"><span>✦</span> Publish updates</a><a href="#admissions" data-official-tab="admissions"><span>▤</span> Admissions</a><a href="#students" data-official-tab="students"><span>◉</span> Student records</a><a href="#faculty" data-official-tab="faculty"><span>◇</span> Faculty directory</a></nav><div class="portal-sidebar-bottom"><a href="index.html">← University website</a><button type="button" class="logout-button" data-logout>Sign out</button></div></aside>
+      <main class="portal-main"><header class="portal-header"><button class="sidebar-toggle" aria-label="Toggle menu">☰</button><div><p class="eyebrow">UNIVERSITY OPERATIONS</p><p id="today-date">Loading date…</p></div><div class="header-actions"><a href="index.html" class="icon-button" aria-label="University website">↗</a><button class="icon-button" aria-label="Notifications">◉</button></div></header><div id="official-dashboard" class="portal-content"><div class="dashboard-loading">Loading university operations…</div></div></main>
+    </div><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="js/app.js"></script>
+  </body>
+</html>

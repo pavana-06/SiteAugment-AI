@@ -1,0 +1,5 @@
+.env
+node_modules/
+render_tmp/
+report_render/
+report_render_word/

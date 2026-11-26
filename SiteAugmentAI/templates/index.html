@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Construction safety image augmentation dashboard">
+  <title>SiteAugment AI | Safety Dataset Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Application navigation">
+      <a class="brand" href="#top" aria-label="SiteAugment AI home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>Site<span>Augment</span><small>AI LAB</small></span>
+      </a>
+      <nav class="side-nav">
+        <a class="active" href="#workspace"><span class="nav-icon">▦</span>Studio</a>
+        <a href="#results-section"><span class="nav-icon">◫</span>Variations</a>
+        <a href="#compare-section"><span class="nav-icon">◐</span>Compare</a>
+      </nav>
+      <div class="side-bottom">
+        <div class="future-card">
+          <span class="eyebrow">Architecture ready</span>
+          <strong>PPE model integration</strong>
+          <p>Augmentation stays independent of future YOLO inference.</p>
+        </div>
+        <p class="version"><span></span> Dataset studio v1.0</p>
+      </div>
+    </aside>
+
+    <main id="top">
+      <header class="header">
+        <div>
+          <p class="eyebrow">CONSTRUCTION SAFETY · DATA AUGMENTATION</p>
+          <h1>Dataset <em>Resilience</em> Studio</h1>
+        </div>
+        <div class="header-actions">
+          <div class="system-status"><span></span><b>System ready</b><small>OpenCV pipeline</small></div>
+          <button class="button button-quiet" id="resetButton" type="button" title="Clear image and results">↻ <span>Reset</span></button>
+        </div>
+      </header>
+
+      <section class="intro-row" aria-label="Workflow information">
+        <p>Build environmental variation into your construction-safety dataset—before a detector ever sees it.</p>
+        <div class="workflow"><span>01 Upload</span><i></i><span>02 Configure</span><i></i><span>03 Generate</span></div>
+      </section>
+
+      <section class="workspace-grid" id="workspace">
+        <article class="glass-card upload-card">
+          <div class="card-heading"><div><p class="eyebrow">SOURCE IMAGE</p><h2>Upload scene</h2></div><span class="step-number">01</span></div>
+          <label class="drop-zone" id="dropZone" for="imageInput">
+            <input id="imageInput" type="file" accept="image/jpeg,image/png" hidden>
+            <div class="upload-empty" id="uploadEmpty">
+              <span class="upload-icon">⇧</span>
+              <strong>Drop a site image here</strong>
+              <p>or <b>browse your files</b></p>
+              <small>JPG, JPEG or PNG · Maximum 16 MB</small>
+            </div>
+            <div class="upload-preview hidden" id="uploadPreview">
+              <img id="sourcePreview" alt="Selected construction site image preview">
+              <span class="change-image">Change image</span>
+            </div>
+          </label>
+          <div class="file-info" id="fileInfo" aria-live="polite"><span class="file-icon">⌁</span><div><b>No image selected</b><small>Upload a construction-site frame to begin</small></div></div>
+        </article>
+
+        <article class="glass-card settings-card">
+          <div class="card-heading"><div><p class="eyebrow">PIPELINE CONTROL</p><h2>Configure variations</h2></div><span class="step-number">02</span></div>
+          <div class="top-controls">
+            <label class="field-label">Variations
+              <select id="variationCount" aria-label="Number of variations">
+                {% for count in range(1, max_variations + 1) %}<option value="{{ count }}" {% if count == 4 %}selected{% endif %}>{{ count }} image{{ '' if count == 1 else 's' }}</option>{% endfor %}
+              </select>
+            </label>
+            <label class="field-label seed-field">Seed <span title="Leave blank for a new random run">?</span>
+              <div class="seed-input"><input id="seedInput" type="number" min="0" max="4294967295" placeholder="Random"><button id="randomSeed" type="button" title="Create a reproducible random seed">⟳</button></div>
+            </label>
+          </div>
+          <div class="control-legend"><span>TECHNIQUE</span><span>INTENSITY</span></div>
+          <div class="augmentation-list" id="augmentationControls">
+            <div class="augmentation-row" data-operation="brightness"><label class="switch"><input type="checkbox" checked><span></span></label><div class="technique"><b>Brightness</b><small>Exposure shift</small></div><select class="direction" aria-label="Brightness direction"><option value="random">± Random</option><option value="increase">Increase</option><option value="decrease">Decrease</option></select><div class="range-control"><input type="range" min="1" max="100" value="38" aria-label="Brightness intensity"><output>38</output></div></div>
+            <div class="augmentation-row" data-operation="contrast"><label class="switch"><input type="checkbox"><span></span></label><div class="technique"><b>Contrast</b><small>Scene separation</small></div><select class="direction" aria-label="Contrast direction"><option value="random">± Random</option><option value="increase">Increase</option><option value="decrease">Decrease</option></select><div class="range-control"><input type="range" min="1" max="100" value="35" aria-label="Contrast intensity"><output>35</output></div></div>
+            <div class="augmentation-row" data-operation="gamma"><label class="switch"><input type="checkbox"><span></span></label><div class="technique"><b>Gamma</b><small>Illumination curve</small></div><select class="direction" aria-label="Gamma direction"><option value="random">± Random</option><option value="increase">Increase</option><option value="decrease">Decrease</option></select><div class="range-control"><input type="range" min="1" max="100" value="32" aria-label="Gamma intensity"><output>32</output></div></div>
+            <div class="augmentation-row" data-operation="shadow"><label class="switch"><input type="checkbox"><span></span></label><div class="technique"><b>Shadow</b><small>Soft directional mask</small></div><span class="mode-tag">SPATIAL</span><div class="range-control"><input type="range" min="1" max="100" value="45" aria-label="Shadow intensity"><output>45</output></div></div>
+            <div class="augmentation-row" data-operation="gaussian_blur"><label class="switch"><input type="checkbox"><span></span></label><div class="technique"><b>Gaussian blur</b><small>Defocus camera</small></div><span class="mode-tag">LENS</span><div class="range-control"><input type="range" min="1" max="100" value="28" aria-label="Gaussian blur intensity"><output>28</output></div></div>
+            <div class="augmentation-row" data-operation="motion_blur"><label class="switch"><input type="checkbox"><span></span></label><div class="technique"><b>Motion blur</b><small>Directional movement</small></div><span class="mode-tag">CAMERA</span><div class="range-control"><input type="range" min="1" max="100" value="30" aria-label="Motion blur intensity"><output>30</output></div></div>
+            <div class="augmentation-row" data-operation="noise"><label class="switch"><input type="checkbox"><span></span></label><div class="technique"><b>Sensor noise</b><small>Low-quality capture</small></div><span class="mode-tag">SENSOR</span><div class="range-control"><input type="range" min="1" max="100" value="25" aria-label="Noise intensity"><output>25</output></div></div>
+            <div class="augmentation-row" data-operation="occlusion"><label class="switch"><input type="checkbox"><span></span></label><div class="technique"><b>Occlusion</b><small>Partial obstruction</small></div><span class="mode-tag">SPATIAL</span><div class="range-control"><input type="range" min="1" max="100" value="35" aria-label="Occlusion intensity"><output>35</output></div></div>
+            <div class="augmentation-row" data-operation="haze"><label class="switch"><input type="checkbox"><span></span></label><div class="technique"><b>Haze / dust</b><small>Atmospheric veil</small></div><span class="mode-tag">WEATHER</span><div class="range-control"><input type="range" min="1" max="100" value="40" aria-label="Haze intensity"><output>40</output></div></div>
+          </div>
+          <button class="button button-primary" id="generateButton" type="button"><span class="button-icon">✦</span><span class="button-text">Generate variations</span><span class="button-detail">0 active</span></button>
+        </article>
+      </section>
+
+      <section class="results-section hidden" id="results-section">
+        <div class="section-heading"><div><p class="eyebrow">GENERATED SET</p><h2>Variation gallery <span id="resultCount"></span></h2></div><div class="download-area"><a class="button button-secondary" id="zipDownload" href="#" download>⇩ Download ZIP</a></div></div>
+        <div class="result-grid" id="resultGrid"></div>
+        <p class="metric-note">PSNR and global SSIM quantify visual transformation only; they do not measure PPE-detection accuracy.</p>
+      </section>
+
+      <section class="compare-section hidden" id="compare-section">
+        <div class="section-heading"><div><p class="eyebrow">VISUAL QA</p><h2>Compare output</h2></div><span class="comparison-title" id="comparisonTitle">Select a variation</span></div>
+        <div class="compare-card glass-card">
+          <div class="compare-canvas" id="compareCanvas">
+            <img class="compare-image original" id="compareOriginal" alt="Original image">
+            <div class="compare-overlay" id="compareOverlay"><img class="compare-image" id="compareAugmented" alt="Augmented image"></div><span class="compare-handle">↔</span>
+            <span class="compare-label original-label">ORIGINAL</span><span class="compare-label augmented-label">AUGMENTED</span>
+          </div>
+          <div class="comparison-controls"><label for="comparisonSlider">Reveal augmentation</label><input id="comparisonSlider" type="range" min="0" max="100" value="50"><div id="compareOperations" class="operation-chips"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+  <script>window.SITE_AUGMENT_CONFIG = { maxVariations: {{ max_variations }} };</script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

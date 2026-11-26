@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="SRM University AP placeholder mark">
+  <rect width="96" height="96" rx="25" fill="#b3202a"/>
+  <path fill="#fff" d="M22 28c5-6 13-9 24-9 10 0 19 2 27 7l-6 12c-6-4-13-6-20-6-5 0-8 1-8 4 0 2 2 4 7 5l9 2c12 3 18 9 18 19 0 7-3 13-9 17-6 4-14 6-24 6-12 0-22-4-30-10l7-13c7 6 15 9 24 9 6 0 10-2 10-5 0-3-3-5-9-6l-8-2c-11-3-17-9-17-19 0-6 2-11 6-15Z"/>
+  <path d="M70 17h11v62H70z" fill="#f4c64d"/>
+</svg>

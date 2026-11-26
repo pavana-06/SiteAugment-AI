@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Complaint</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <strong>Complaint Management System</strong>
+    <div>
+      <a href="submit.html">Submit</a>
+      <a href="complaints.html">My Complaints</a>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="panel">
+      <h1>Submit Complaint</h1>
+      <form id="complaintForm">
+        <label>Department</label>
+        <select id="department" required>
+          <option value="">Select department</option>
+        </select>
+
+        <label>Title</label>
+        <input type="text" id="title" required>
+
+        <label>Description</label>
+        <textarea id="description" rows="6" required></textarea>
+
+        <button type="submit">Submit Complaint</button>
+      </form>
+      <p id="message"></p>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
